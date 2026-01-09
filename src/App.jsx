@@ -10,9 +10,13 @@ import Footer from './components/Footer.jsx';
 function App() {
   const [count, setCount] = useState(0)
 
+  const skills = ["Javascript", "jQuery", "Vue", "Angular", "React", "Node.js"]
+  const [showSkills, setShowSkills] = useState(false);
+
   return (
     <div>
       <Header />
+
       <Profile
         nombre="Ana"
         edad={28}
@@ -23,6 +27,11 @@ function App() {
         <Skill text={"JavaScript"} />
         <Skill text={"Angular"} />
       </ul>
+      <button onClick={() => setShowSkills(!showSkills)}>
+        {showSkills ? "Ocultar skills" : "Mostrar skills"}
+      </button>
+
+      <Skill array={skills} show={showSkills} />
 
       <Footer />
     </div>
